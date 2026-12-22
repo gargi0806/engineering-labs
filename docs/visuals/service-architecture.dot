@@ -1,0 +1,20 @@
+digraph Lab {
+  graph [rankdir=TB,bgcolor="white",pad="0.35",nodesep="0.36",ranksep="0.55",label="Incident management | Local lab architecture",labelloc=t,fontname="DejaVu Sans Bold",fontsize=20,fontcolor="#18324B"];
+  node [shape=box,style="rounded,filled",fillcolor="#F2F6F9",color="#A9BFC9",fontcolor="#18324B",fontname="DejaVu Sans",fontsize=12,margin="0.18,0.13"];
+  edge [color="#536575",fontcolor="#536575",fontname="DejaVu Sans",fontsize=10,arrowsize=.75];
+  dev [label="Developer\nLocal OpenAPI explorer",fillcolor="#DCEEF2"];
+  api [label="FastAPI service :8000\nJWT login • Incidents • Health • Metrics",fillcolor="#DCEEF2",color="#137E87",penwidth=1.5];
+  db [shape=cylinder,label="PostgreSQL\nOptional Compose database"];
+  sqlite [shape=cylinder,label="SQLite\nDefault local test mode"];
+  prom [label="Prometheus :9090\nScrapes HTTP counters",fillcolor="#E2F2EE",color="#137E87"];
+  graf [label="Grafana :3000\nImportable dashboard",fillcolor="#E2F2EE",color="#137E87"];
+  dev -> api [label="HTTP + bearer token"];
+  graf -> prom [label="PromQL"];
+  prom -> api [label="Scrape /metrics"];
+  api -> db [label="Parameterized SQL"];
+  api -> sqlite [label="Alternative local mode",style=dashed];
+  {rank=same;dev;graf}
+  {rank=same;db;sqlite}
+  footer [shape=plaintext,label="Optional Compose architecture • ports bound to loopback • full stack not runtime-validated",fontcolor="#536575",fontsize=11];
+  db -> footer [style=invis]; sqlite -> footer [style=invis];
+}

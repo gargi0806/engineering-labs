@@ -13,6 +13,16 @@ An original portfolio practice project combining a small authenticated incident 
 | Lex | Local mock of appointment rescheduling with slot elicitation and confirmation |
 | Edge | Watchdog state simulation with bounded recovery retry/backoff |
 
+## Architecture and delivery workflow
+
+![Local FastAPI service architecture with alternative SQLite and PostgreSQL storage, Prometheus and Grafana](docs/visuals/service-architecture.svg)
+
+Optional local Compose design; the full stack has not been integration-tested.
+
+![CI workflow: push or pull request, dependencies, automated tests, Docker image build, no deployment](docs/visuals/ci-pipeline.svg)
+
+The [verified CI run](https://github.com/gargi0806/engineering-labs/actions/runs/51146253176) passed its automated test and Docker build steps. Diagram sources: [architecture](docs/visuals/service-architecture.dot) and [CI flow](docs/visuals/ci-pipeline.dot).
+
 ## Documentation and source
 
 - [Architecture and security boundary](docs/architecture.md)
