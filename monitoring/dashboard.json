@@ -1,0 +1,9 @@
+{
+  "title": "Incident API Overview",
+  "schemaVersion": 39,
+  "refresh": "15s",
+  "panels": [
+    {"id": 1, "title": "Scrape availability", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}, "targets": [{"expr": "up{job=\"incident-api\"}", "refId": "A"}]},
+    {"id": 2, "title": "Requests by status / sec", "type": "timeseries", "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}, "targets": [{"expr": "sum by (status) (rate(lab_http_requests_total[5m]))", "refId": "A"}]}
+  ]
+}

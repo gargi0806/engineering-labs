@@ -1,2 +1,39 @@
-# engineering-labs
-Cloud and DevOps practice labs: FastAPI, JWT, PostgreSQL, Docker, Kubernetes, CI, monitoring and automated QA.
+# Engineering Labs — cloud, DevOps, backend & QA
+
+An original portfolio practice project combining a small authenticated incident API with reusable infrastructure and testing examples.
+
+| Area | Implementation |
+| --- | --- |
+| Backend | FastAPI, JWT, SQLite local mode, optional PostgreSQL |
+| QA | Python integration tests plus Playwright live-endpoint smoke test |
+| Automation | GitHub Actions and Jenkins test/build pipelines |
+| Deployment | Docker Compose and local Kubernetes example |
+| Observability | Prometheus metrics, Grafana datasource and importable dashboard |
+| Linux | Read-only CPU/memory/disk health check with threshold exit status |
+| Lex | Local mock of appointment rescheduling with slot elicitation and confirmation |
+| Edge | Watchdog state simulation with bounded recovery retry/backoff |
+
+## Local execution
+
+Use Python 3.12. Install dependencies and run:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python examples/edge_recovery.py
+python examples/healthcheck.py
+```
+
+To run the API, set a strong local LAB_ADMIN_PASSWORD (12+ characters) and LAB_JWT_SECRET (32+ characters) in your environment, then use `uvicorn app:create_app --factory`. Access http://127.0.0.1:8000/docs locally. POST /token (admin and your password), use the bearer token to create, list and update incidents. Do not expose this demo to public networks. Single-user demo auth is not production identity management.
+
+For a live browser smoke test, use `playwright install chromium`, start the API, then set LAB_BASE_URL=http://127.0.0.1:8000 and run `python -m unittest discover -s tests -p test_browser.py -v`.
+
+## Optional stack
+
+Copy .env.example to .env and replace all placeholders with strong local secrets. Run `docker compose up --build`. All exposed ports bind to loopback. Use Grafana at port 3000 and import monitoring/dashboard.json; Prometheus at port 9090 scrapes the API. Stop with `docker compose down`. Data is retained in a named PostgreSQL volume. Use only test data.
+
+For Kubernetes, build ops-lab:local, load it into the local cluster, create incident-api-secret with the two required LAB variables, and apply k8s/demo.yml. This deliberately uses a single replica and ephemeral SQLite by default. Set DATABASE_URL via secret for external PostgreSQL. No cloud cluster is required or provisioned.
+
+## Provenance and validation
+
+New educational implementation, not an original research artifact. Lex uses simulated events and fictional appointments; no AWS Bot/Lambda was deployed. The edge watchdog is a deterministic simulation, not an implementation or evaluation of the earlier edge-AI paper. QA exercises this lab; the existing coffee shop project has separate local smoke tests in its own repository. Eight local integration/unit tests passed; the live Playwright HTTP test passed. The Chromium browser smoke test could not launch in the preparation environment because the executable was missing. Docker, Kubernetes, Jenkins and PostgreSQL configurations are provided for later integration validation, not claimed as deployed/tested here. No actual AWS infrastructure, secrets or private assessment files are included.
