@@ -13,6 +13,14 @@ An original portfolio practice project combining a small authenticated incident 
 | Lex | Local mock of appointment rescheduling with slot elicitation and confirmation |
 | Edge | Watchdog state simulation with bounded recovery retry/backoff |
 
+## Documentation and source
+
+- [Architecture and security boundary](docs/architecture.md)
+- [API quickstart and endpoint reference](docs/api-quickstart.md)
+- [FastAPI app](app.py), [automated tests](tests/), [local Compose stack](compose.yml)
+- [Kubernetes demo](k8s/demo.yml), [Jenkinsfile](Jenkinsfile), [GitHub Actions](.github/workflows/ci.yml)
+- [Monitoring configuration](monitoring/) and [practice examples](examples/)
+
 ## Local execution
 
 Use Python 3.12. Install dependencies and run:
@@ -36,4 +44,4 @@ For Kubernetes, build ops-lab:local, load it into the local cluster, create inci
 
 ## Provenance and validation
 
-New educational implementation, not an original research artifact. Lex uses simulated events and fictional appointments; no AWS Bot/Lambda was deployed. The edge watchdog is a deterministic simulation, not an implementation or evaluation of the earlier edge-AI paper. QA exercises this lab; the existing coffee shop project has separate local smoke tests in its own repository. Eight local integration/unit tests passed; the live Playwright HTTP test passed. The Chromium browser smoke test could not launch in the preparation environment because the executable was missing. Docker, Kubernetes, Jenkins and PostgreSQL configurations are provided for later integration validation, not claimed as deployed/tested here. No actual AWS infrastructure, secrets or private assessment files are included.
+New educational implementation, not an original research artifact. Lex uses simulated events and fictional appointments; no AWS Bot/Lambda was deployed. The edge watchdog is a deterministic simulation, not an implementation or evaluation of the earlier edge-AI paper. QA exercises this lab; the existing coffee shop project has separate local smoke tests in its own repository. Eight local integration/unit tests passed; the live Playwright HTTP test passed. The Chromium browser smoke test could not launch in the preparation environment because the executable was missing. The [GitHub Actions CI run](https://github.com/gargi0806/engineering-labs/actions/runs/51146253176) passed the automated test step and Docker image build. The full Docker Compose stack, Kubernetes, Jenkins and PostgreSQL integration have not been runtime-tested. No actual AWS infrastructure, secrets or private assessment files are included.
